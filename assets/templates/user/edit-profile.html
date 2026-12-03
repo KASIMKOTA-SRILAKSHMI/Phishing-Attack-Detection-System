@@ -1,0 +1,195 @@
+{% extends "base_user.html" %}
+{% load static %}
+
+{% block title %}Edit Profile | Phishing Detection{% endblock %}
+
+{% block extra_css %}
+<style>
+  body {
+    background-color: #f5f5f5;
+  }
+
+  /* Main card */
+  .profile-edit-card {
+    max-width: 1200px; /* little wider for 3-col */
+    margin: 50px auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+
+  /* Left side */
+  .edit-left {
+    background: linear-gradient(135deg, #ed1c24, #05254d);
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .edit-left img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .edit-left h3 {
+    font-weight: 700;
+    margin-bottom: 10px;
+    color:#fff
+  }
+
+  .edit-left p {
+    opacity: 0.9;
+    font-size: 15px;
+  }
+
+  /* Right side */
+  .edit-right {
+    padding: 30px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #05254d;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .form-control:focus {
+    border-color: #ed1c24;
+    box-shadow: 0 0 6px rgba(237,28,36,0.3);
+  }
+
+  /* Buttons */
+  .save-btn {
+    font-size: 16px;
+    padding: 12px 30px;
+    border-radius: 50px;
+    background-color: #05254d;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s ease-in-out;
+  }
+
+  .save-btn:hover {
+    background-color: #ed1c24;
+    color: #fff;
+  }
+
+  .cancel-btn {
+    font-size: 16px;
+    padding: 12px 30px;
+    border-radius: 50px;
+    background-color: #e4e6eb;
+    color: #05254d;
+    border: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s ease-in-out;
+  }
+
+  .cancel-btn:hover {
+    background-color: #d1d3d8;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="profile-edit-card row g-0">
+    
+    <!-- Left Side -->
+    <div class="col-md-3 edit-left d-flex flex-column align-items-center justify-content-center">
+      {% if user.user_image %}
+        <img src="{{ user.user_image.url }}" alt="Profile">
+      {% else %}
+        <img src="{% static 'mainapp/images/profile.png' %}" alt="Default Profile">
+      {% endif %}
+      <h3>{{ user.user_name }}</h3>
+      <p>{{ user.user_email }}</p>
+      <p class="small">Update your details below</p>
+    </div>
+
+    <!-- Middle Column -->
+    <div class="col-md-5 edit-right border-end">
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" name="user_name" value="{{ user.user_name }}" 
+                 class="form-control" required>
+        </div>
+
+        <!-- Age -->
+        <div class="mb-3">
+          <label class="form-label">Age</label>
+          <input type="number" name="user_age" value="{{ user.user_age }}" 
+                 class="form-control">
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="user_email" value="{{ user.user_email }}" 
+                 class="form-control" required>
+        </div>
+
+        <!-- Address -->
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <textarea name="user_address" rows="2" class="form-control">{{ user.user_address }}</textarea>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-4 edit-right">
+        <!-- Contact -->
+        <div class="mb-3">
+          <label class="form-label">Contact</label>
+          <input type="text" name="user_contact" value="{{ user.user_contact }}" 
+                 class="form-control">
+        </div>
+
+        <!-- Profile Picture -->
+        <div class="mb-3">
+          <label class="form-label">Profile Picture</label>
+          <input type="file" name="user_image" class="form-control">
+          {% if user.user_image %}
+            <div class="mt-2">
+              <img src="{{ user.user_image.url }}" class="rounded shadow-sm" width="100">
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label">Change Password</label>
+          <input type="password" name="user_password" placeholder="Enter new password" 
+                 class="form-control">
+          <small class="text-muted">Leave blank if you don't want to change</small>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex gap-3 justify-content-end mt-4">
+          <a href="{% url 'profile' %}" class="cancel-btn">Cancel</a>
+          <button type="submit" class="save-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

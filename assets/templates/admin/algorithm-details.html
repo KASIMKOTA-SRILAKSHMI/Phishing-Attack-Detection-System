@@ -1,0 +1,27 @@
+{% extends "baseadmin.html" %}
+{% load static %}
+
+{% block content %}
+
+
+
+<!-- START PAGE CONTENT-->
+            <div class="page-content fade-in-up">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="ibox text-center" id="ibox">
+                                <h1>{{title}}</h1>
+                                <div id="alg-col">
+                                    <p>{{description}}</p>
+                                </div>
+                                <div>
+                                    <a href="{% url link %}">
+                                        <button type="submit" class="btn check-btn">Check Results</button></a>
+                                </div>
+                                </div>
+                        </div>
+                    </div>
+            </div>
+            <!-- END PAGE CONTENT-->
+
+{% endblock content %}

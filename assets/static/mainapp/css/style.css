@@ -1,0 +1,501 @@
+/*--------------------------------------------------------------------- 
+File Name: style.css 
+---------------------------------------------------------------------*/
+
+/*--------------------------------------------------------------------- 
+import Fonts
+---------------------------------------------------------------------*/
+@import url('https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i');
+@import url('https://fonts.googleapis.com/css?family=Lato:400,700,700i,900&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&display=swap');
+
+/*--------------------------------------------------------------------- 
+import Files
+---------------------------------------------------------------------*/
+@import url(normalize.css);
+@import url(icomoon.css);
+@import url(owl.carousel.min.css);
+@import url(nice-select.css);
+
+@font-face {
+    font-family: 'helveticaregular';
+    src: url('../fonts/helvetica_400-webfont.woff2') format('woff2'),
+         url('../fonts/helvetica_400-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/*--------------------------------------------------------------------- 
+Basic Styles
+---------------------------------------------------------------------*/
+* {
+    box-sizing: border-box !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #666;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.80857;
+    font-weight: normal;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1170px;
+}
+
+a {
+    color: #222;
+    text-decoration: none !important;
+    outline: none !important;
+    transition: all 0.3s ease-in-out;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0;
+    font-weight: normal;
+    position: relative;
+    padding: 0;
+    line-height: normal;
+    color: #111;
+    margin: 0;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 22px; }
+h3 { font-size: 18px; }
+h4 { font-size: 16px; }
+h5 { font-size: 14px; }
+h6 { font-size: 13px; }
+
+p {
+    margin: 0;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 24px;
+}
+
+ul, li, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+:focus {
+    outline: 0;
+}
+
+.btn-custom {
+    margin-top: 20px;
+    background-color: transparent !important;
+    border: 2px solid #ddd;
+    padding: 12px 40px;
+    font-size: 16px;
+}
+
+.lead {
+    font-size: 18px;
+    line-height: 30px;
+    color: #767676;
+}
+
+/*--------------------------------------------------------------------- 
+Preloader
+---------------------------------------------------------------------*/
+.loader_bg {
+    position: fixed;
+    z-index: 9999999;
+    background: #fff;
+    width: 100%;
+    height: 100%;
+}
+
+.loader {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader img {
+    width: 280px;
+}
+
+/*--------------------------------------------------------------------- 
+Title & Heading Pages
+---------------------------------------------------------------------*/
+.titlepage {
+    text-align: center;
+    padding-bottom: 0;
+}
+
+.titlepage h2 {
+    text-transform: uppercase;
+    font-size: 45px;
+    color: #353d47;
+    line-height: 70px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/*--------------------------------------------------------------------- 
+Flex Helpers
+---------------------------------------------------------------------*/
+.d_flex {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.text_align_left { text-align: left; }
+.text_align_right { text-align: right; }
+.text_align_center { text-align: center; }
+
+/*--------------------------------------------------------------------- 
+Intro / Banner Section
+---------------------------------------------------------------------*/
+.intro-area {
+    height: calc(100vh - 61px);
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+.full_bg {
+    background: url(../images/homebg.jpg) center/cover no-repeat;
+    height: 100vh;
+    padding-bottom: 150px;
+    position: relative;
+}
+
+.slider_main {
+    padding-top: 11%;
+}
+
+.cuplle {
+    position: inherit;
+    bottom: 0;
+    padding: 0;
+    z-index: 9999;
+    left: 0;
+    right: 0;
+}
+
+.carousel-caption.cuplle {
+    text-align: left !important;
+    left: 5%;
+    right: auto;
+}
+
+.photog {
+    margin-top: 150px;
+    align-items: flex-start;
+}
+
+.photog h1 {
+    padding: 0;
+    font-size: 89px;
+    line-height: 90px;
+    color: #fff;
+    font-weight: bold;
+    text-align: left;
+    padding-bottom: 70px;
+}
+
+.photog .read_more {
+    margin-right: 15px;
+    font-weight: normal;
+    background: #fff;
+    color: #000;
+    height: 50px;
+    line-height: 50px;
+    max-width: 204px;
+}
+
+.photog .read_more:hover {
+    background: #ed1c24;
+    color: #fff;
+}
+
+.slider_main .carousel-item {
+    height: 100%;
+    width: 100%;
+}
+
+/*--------------------------------------------------------------------- 
+About Section
+---------------------------------------------------------------------*/
+.about {
+    background: #fff;
+    padding: 80px 50px;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 3px 0 62px rgba(13, 3, 3, 0.18);
+    border-radius: 60px;
+}
+
+.about-section {
+    padding-top: 0;
+    padding-bottom: 70px;
+    background: #f7f7f7;
+}
+
+.about-section .titlepage h2 {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.about-section .titlepage p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.about-section .read_more {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: #0d6efd;
+    color: #fff;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.about-section .read_more:hover {
+    background: #084298;
+}
+
+/*--------------------------------------------------------------------- 
+Coronata / Protect / Cases / Doctors / Contact Sections
+---------------------------------------------------------------------*/
+.coronata, .protect, .cases, .doctors, .contact {
+    background: #fff;
+}
+
+.protect_bg {
+    background: url(../images/project.png) center/cover no-repeat;
+    padding-top: 80px;
+    padding-bottom: 48px;
+}
+
+.desktop {
+    padding: 45px 20px 30px 20px;
+    background: #fff;
+    border-radius: 20px;
+}
+
+.reader {
+    margin-top: 45px;
+    background: #fff;
+    padding: 0 30px 60px 30px;
+    box-shadow: 3px 0 62px rgba(13, 3, 3, 0.20);
+    border-radius: 10px;
+    transition: 0.5s;
+    margin-bottom: 30px;
+}
+
+.reader i img {
+    border-radius: 50%;
+    box-shadow: 3px 0 62px rgba(13, 3, 3, 0.18);
+    margin-top: -50px;
+}
+
+.reader h3 {
+    color: #151515;
+    font-size: 20px;
+    line-height: 20px;
+    font-weight: bold;
+    padding-top: 42px;
+    text-transform: uppercase;
+}
+
+.reader p {
+    padding: 20px 0 40px 0;
+    color: #0f100d;
+    line-height: 28px;
+}
+
+#ho_efcet:hover .reader {
+    background: #fafaf9;
+}
+
+.main_form .contactus,
+.main_form .textarea {
+    width: 100%;
+    background: #fff;
+    color: #a3a3a2;
+    font-size: 17px;
+    border: #9d9d9c solid 2px;
+}
+
+.main_form .send_btn {
+    font-size: 15px;
+    background-color: #2b2b2b;
+    text-transform: uppercase;
+    color: #fff;
+    max-width: 200px;
+    width: 100%;
+    display: block;
+    font-weight: bold;
+    height: 77px;
+    line-height: 77px;
+}
+
+.main_form .send_btn:hover {
+    background-color: #e92f0b;
+}
+
+/*--------------------------------------------------------------------- 
+Footer Section
+---------------------------------------------------------------------*/
+.footer {
+    padding-top: 80px;
+    background: #111;
+    text-align: center;
+}
+
+.hedingh3 h3 {
+    color: #fff;
+    font-size: 20px;
+    padding-bottom: 20px;
+    line-height: 23px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hedingh3 p,
+ul.top_infomation li,
+ul.menu_footer li a {
+    color: #fff !important;
+}
+
+ul.menu_footer li a:hover,
+ul.top_infomation li a:hover {
+    color: #e92f0b;
+}
+
+.copyright {
+    margin-top: 60px;
+    padding-bottom: 20px;
+}
+
+.copyright p {
+    border-top:#d1d1d1 solid 1px;
+    padding-top: 20px;
+    color: #d1d1d1;
+    font-size: 17px;
+    line-height: 22px;
+    text-align: center;
+}
+
+.copyright a {
+    color: #d1d1d1;
+}
+
+.copyright a:hover {
+    color: #ed1c24;
+}
+
+/*--------------------------------------------------------------------- 
+Inner Pages & Phishing Sections
+---------------------------------------------------------------------*/
+.inner_page .full_bg {
+    height: 106px;
+    padding-bottom: 0;
+}
+
+.inner_page .about {
+    margin-top: 145px;
+    margin-bottom: 80px;
+}
+
+.inner_page .doctors { padding-top: 140px; padding-bottom: 50px; }
+.inner_page .coronata { padding-top: 130px; padding-bottom: 80px; }
+.inner_page .cases { padding-top: 140px; padding-bottom: 40px; }
+.inner_page .contact { padding-top: 145px; padding-bottom: 80px; }
+
+.phishing-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.phishing-section p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.phishing-cases {
+    padding: 50px 0;
+}
+
+.phishing-cases .titlepage h2 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+.phishing-cases .titlepage p { color: #555; margin-bottom: 40px; }
+
+.phishing-cases .card-box {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.phishing-cases .card-box:hover { transform: translateY(-5px); }
+.phishing-cases .card-img { width: 100%; max-height: 180px; object-fit: contain; margin-bottom: 15px; }
+.phishing-cases h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+.phishing-cases p { font-size: 14px; color: #666; margin-bottom: 15px; }
+.phishing-cases .read-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #001f3f;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.phishing-cases .read-btn:hover { background: #004080; }
+
+section, .about, .phishing-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.footer-stats h4 { color: #fff; margin-bottom: 10px; }
+.footer-stats ul li { color: #ccc; margin-bottom: 5px; }
+.footer-impact { margin-left: 100px; }
+
+.protect_box img {
+    max-width: 70px;   /* Adjust size (try 60px, 80px, 100px) */
+    height: auto;      /* Keeps aspect ratio */
+    display: block;
+    margin: 0 auto 15px auto; /* Center + spacing below */
+}

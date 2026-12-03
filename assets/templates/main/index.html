@@ -1,0 +1,372 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% block extra_css %}
+{{ block.super }}
+
+
+<!-- Bootstrap + Animate on Scroll + Fonts -->
+{% comment %} <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"> {% endcomment %}
+{% comment %} <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/> {% endcomment %}
+
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+ /* adjust based on navbar height */
+}
+
+.full_bg {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  /* pushes content below navbar */
+  min-height: 100vh;
+  padding-top: 0;
+   /* makes sure it covers screen height */
+}
+.carousel-caption {
+  position: relative;
+  z-index: 2;
+}
+
+  /* About section */
+  .about {
+    margin-top: -90px;
+    border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    padding: 40px 20px;
+    background: #fff;
+    animation: fadeInUp 1s ease-in-out;
+  }
+  .round-img {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e60000;
+    transition: transform 0.3s;
+  }
+  .round-img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Card Boxes */
+  .card-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    margin: 30px;
+  }
+  .card-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  }
+  .card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+  }
+  .card-box:hover .card-img {
+    transform: scale(1.05);
+  }
+
+  .protect_box {
+  background: rgba(255, 255, 255, 0.05); /* glass effect */
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px 25px;
+  margin: 15px;
+  color: #222;
+  text-align: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.protect_box:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(255,0,0,0.35);
+}
+
+.protect_box i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.protect_box:hover i {
+  transform: rotate(10deg) scale(1.1);
+}
+
+.protect_box h3 {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.protect_box span {
+  font-size: 0.95rem;
+  color: #222;
+  display: block;
+}
+
+  /* System features */
+  #ho_efcet {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  }
+  #ho_efcet:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  }
+  #ho_efcet h3 {
+    color: #e60000;
+  }
+
+  /* Section Titles */
+  .titlepage h2 {
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+  }
+  .titlepage h2::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background: #e60000;
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    border-radius: 2px;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+  font-size: 60px;
+  font-weight: bold;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: zoomIn 2s ease forwards;
+}
+
+@keyframes zoomIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+footer a {
+    color: #ffffff !important;         /* White text */
+    text-decoration: none;  /* Remove underline */
+}
+footer a:hover {
+    color: #e82d2dff !important;   
+}
+</style>
+{% endblock extra_css %}
+{% block content %}
+<!-- Loader -->
+<div class="loader_bg">
+  <div class="loader"><img src="{% static 'mainapp/images/loading.gif' %}" alt="Loading..." /></div>
+</div>
+
+<!-- Hero Section -->
+<!-- Hero Section -->
+<div class="full_bg d-flex align-items-center text-white" 
+     style="background-image: url('{% static "mainapp/images/myhome.png" %}'); 
+            background-size: cover; 
+            background-position: center; 
+            min-height: 80vh;">
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <h1 class="display-3 fw-bold animate__animated animate__fadeInLeft">
+          Phishing Attack <br> Detection
+        </h1>
+        <p class="lead mt-3 animate__animated animate__fadeInLeft animate__delay-1s">
+          Stay safe online by identifying and blocking phishing attempts effectively.
+        </p>
+        <a href="{% url 'about' %}" 
+           class="btn btn-warning btn-lg rounded-pill mt-4 shadow animate__animated animate__pulse animate__infinite">
+          <i class="fa fa-shield-alt me-2"></i> About Us
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- About Section -->
+<div class="about mx-auto" data-aos="fade-up">
+  <div class="container_width">
+    <div class="row d_flex align-items-center">
+      <div class="col-md-7">
+        <div class="titlepage phishing-section text_align_left">
+          <h2>Stay Safe From Phishing</h2>
+          <p>
+            Every year, millions fall victim to phishing emails and fake websites.
+            This project demonstrates how to detect and prevent phishing attempts
+            using modern security techniques.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-5 text-center">
+        <figure>
+          <img src="{% static 'mainapp/images/security.jpg' %}" alt="Security" class="round-img"/>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Coronata Section -->
+<div class="coronata py-5">
+  <div class="container">
+    <div class="row d_flex grid">
+      <div class="col-md-7" data-aos="fade-right">
+        <div class="coronata_img text_align_center">
+          <figure><img src="{% static 'mainapp/images/cyber.jpg' %}" alt="Cyber"/></figure>
+        </div>
+      </div>
+      <div class="col-md-5 oder1" data-aos="fade-left">
+        <div class="titlepage text_align_left">
+          <h2>What is Phishing?</h2>
+          <p>
+            Phishing attacks often use fake emails, websites, or messages that look
+            legitimate, but are designed to steal your data.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Owl Carousel -->
+<div class="owl-carousel owl-theme py-5">
+  <div class="item" data-aos="zoom-in">
+    <div class="protect_box text_align_center">
+      <i><img src="{% static 'mainapp/images/check.png' %}" alt="Check"></i>
+      <h3>Check URLs</h3>
+      <span>Always verify website links before clicking. Phishing sites often mimic trusted domains.</span>
+    </div>
+  </div>
+
+  <div class="item" data-aos="zoom-in" data-aos-delay="200">
+    <div class="protect_box text_align_center">
+      <i><img src="{% static 'mainapp/images/safe.png' %}" alt="Safe"></i>
+      <h3>Don’t Share Passwords</h3>
+      <span>Legitimate organizations will never ask for your credentials over email.</span>
+    </div>
+  </div>
+
+  <div class="item" data-aos="zoom-in" data-aos-delay="400">
+    <div class="protect_box text_align_center">
+      <i><img src="{% static 'mainapp/images/red.png' %}" alt="Red Flags"></i>
+      <h3>Look for Red Flags</h3>
+      <span>Suspicious attachments, poor grammar, or urgent messages are common phishing signs.</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- Cases Section -->
+<section class="phishing-cases py-5 bg-light">
+  <div class="container">
+    <div class="titlepage text_align_center mb-4" data-aos="fade-up">
+      <h2 class="mb-3">Phishing Attack Examples</h2>
+      <p>These are some of the most common phishing attack techniques used by attackers.</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-4" data-aos="flip-left">
+        <div class="card-box">
+          <img src="{% static 'mainapp/images/phishing-account.png' %}" alt="Email Phishing" class="card-img">
+          <h3>Email Phishing</h3>
+          <p>Fake emails pretending to be from trusted companies to steal login info.</p>
+          <i class="fa fa-envelope-circle-check fa-2x" style="color: #4185e4ff;"></i>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+        <div class="card-box">
+          <img src="{% static 'mainapp/images/two.png' %}" alt="Website Spoofing" class="card-img">
+          <h3>Website Spoofing</h3>
+          <p>Attackers build fake websites identical to real ones to capture credentials.</p>
+          <i class="fa fa-globe fa-2x" style="color: #ff9800;"></i>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="400">
+        <div class="card-box">
+          <img src="{% static 'mainapp/images/three.png' %}" alt="Spear Phishing" class="card-img">
+          <h3>Spear Phishing</h3>
+          <p>Highly targeted phishing emails that use personal details to trick victims.</p>
+          <i class="fa fa-bullseye fa-2x" style="color: #dc3545;"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- System Features -->
+<div class="doctors py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12" data-aos="fade-up">
+        <div class="titlepage text_align_center">
+          <h2>System Features..</h2>
+        </div>
+      </div>
+    </div>
+    <div class="row d_flex">
+      <div class="col-md-6" data-aos="fade-right">
+        <div id="ho_efcet" class="reader text_align_center">
+          <h3>Real-Time Detection</h3>
+          <p>Instantly identifies and blocks phishing websites before you interact with them.</p>
+          <span><img src="{% static 'mainapp/images/do.png' %}" alt="Feature"/></span>
+        </div>
+      </div>
+      <div class="col-md-6" data-aos="fade-left">
+        <div id="ho_efcet" class="reader text_align_center">
+          <h3>Safe Browsing</h3>
+          <p>Protects your data by preventing access to suspicious or malicious sites.</p>
+          <span><img src="{% static 'mainapp/images/do.png' %}" alt="Feature"/></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap + AOS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+</script>
+{% endblock %}

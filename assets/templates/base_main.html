@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Phishing Attack Detection{% endblock %}</title>
+
+  <!-- Use only one Bootstrap. Pick CDN or local. Here: CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Your custom CSS (keep after bootstrap so it can override) -->
+  <link rel="stylesheet" href="{% static 'mainapp/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'mainapp/css/responsive.css' %}">
+  <link rel="stylesheet" href="{% static 'mainapp/css/owl.carousel.min.css' %}">
+  <link rel="icon" href="{% static 'mainapp/images/fevicon.png' %}" type="image/gif" />
+
+  {% block extra_css %}
+  <style>
+  :root { --header-h: 70px; }
+
+  /* header */
+  .header-area {
+    background: #ed1c24;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-h);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+  }
+  .footer a {
+  color: #fff !important;   /* normal link color (white) */
+}
+
+.footer a:hover {
+  color: red !important;    /* hover color */
+}
+
+
+  /* ensure body content sits below fixed header */
+  body { padding-top: var(--header-h); margin: 0; overflow-x: hidden; font-family: 'Poppins', sans-serif; }
+
+  .navbar { width: 100%; padding: 0; }
+  .navbar-brand { font-weight: 800; font-size: 20px; color: #fff; margin: 0 1rem; text-decoration: none; }
+
+  /* nav links - use padding rather than forcing height/line-height */
+  .nav-links { display: flex; align-items: center; gap: 1.9rem; }
+  .nav-links .nav-link { color: #fff !important; font-weight: 600; font-size: 15px; padding: .5rem .25rem; line-height: normal; }
+  .nav-links .nav-link.active { border-bottom: 2px solid #fff; padding-top: .25rem; }
+  .nav-links .nav-link:hover { color: #080808ff !important; }
+
+  /* Don't override the default toggler icon (it uses an SVG in background-image).
+     Removing any background-color override keeps the hamburger icon intact. */
+  .navbar-toggler { border: none; }
+
+  @media (max-width: 991px) {
+    .nav-links { flex-direction: column; gap: .5rem; background: #ed242e; padding: .5rem 1rem; }
+    .nav-links .nav-link { padding: .5rem 0; width: 100%; }
+  }
+  </style>
+  {% endblock %}
+</head>
+<body class="main-layout">
+  <!-- Navbar -->
+  <header class="header-area">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <!-- Brand -->
+        <a href="{% url 'index' %}" class="navbar-brand">Phishing Detection</a>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Links -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto nav-links">
+            <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}" href="{% url 'index' %}">Home</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'admin_login' %}active{% endif %}" href="{% url 'admin_login' %}">Admin Login</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'login' %}">Login</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'register' %}active{% endif %}" href="{% url 'register' %}">Register</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  
+
+  <!-- Page Content -->
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer">
+      <div class="container">
+        <div class="row">
+          <!-- Resources -->
+          <div class="col-lg-2 col-md-6 col-sm-6">
+            <div class="hedingh3 text_align_left">
+              <h3>Resources</h3>
+              <ul class="menu_footer">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About Project</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'login' %}">User Login</a></li>
+                <li><a href="{% url 'admin_login' %}">Admin Login</a></li>
+              </ul>
+            </div>
+          </div>
+          <!-- About -->
+          <div class="col-lg-3 col-md-6 col-sm-6">
+            <div class="hedingh3 text_align_left">
+              <h3>About</h3>
+              <p>Our goal is to provide a secure and user-friendly way to identify malicious links before they cause harm.</p>
+            </div>
+          </div>
+          <!-- Contact -->
+          <div class="col-lg-3 col-md-6 col-sm-6">
+            <div class="hedingh3 text_align_left">
+              <h3>Contact Us</h3>
+                            <ul class="top_infomation">
+                    <li><i class="fa-solid fa-map-marker-alt"></i> Hyderabad, India</li>
+                    <li><i class="fa-solid fa-phone"></i> Call: +91 9876543210</li>
+                    <li><i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:support@phishingdetection.com">Email: support@phishingdetection.com</a>
+                    </li>
+                </ul>
+            </div>
+          </div>
+          <!-- Map -->
+          <div class="footer-stats text-center ms-8 col-lg-3 col-md-6 col-sm-6">
+            <div class="hedingh3 ">
+            <h4 style="font-weight: 800;">OUR IMPACT</h4>
+            <ul class="list-unstyled">
+              <li>✔ 500+ phishing sites blocked</li>
+              <li>✔ 99% detection accuracy</li>
+              <li>✔ Real-time monitoring</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </div>
+      <!-- Copyright -->
+      <div class="copyright">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-8 offset-md-2 text-center">
+              <p>© 2025 All Rights Reserved | Phishing Attack Detection Project</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="{% static 'mainapp/js/jquery.min.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'mainapp/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'mainapp/js/custom.js' %}"></script>
+
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+  {% if messages %}
+    {% for message in messages %}
+      {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+        <script>swal({ title: "Success!", text: "{{ message }}", icon: "success", button: "OK" });</script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+        <script>swal({ title: "Warning!", text: "{{ message }}", icon: "warning", button: "OK" });</script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+        <script>swal({ title: "Info!", text: "{{ message }}", icon: "info", button: "OK" });</script>
+      {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+        <script>swal({ title: "Error!", text: "{{ message }}", icon: "error", button: "OK" });</script>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      AOS.init({
+        duration: 1000,
+        once: true
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Phishing Attack Detection{% endblock %}</title>
+
+    <!-- CSS -->
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" 
+          integrity="sha512-p0Xr0QF2q8wxyz..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Font Awesome 4.7.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{% static 'mainapp/css/bootstrap.min.css' %}">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{% static 'mainapp/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'mainapp/css/responsive.css' %}">
+    
+    <!-- Owl Carousel -->
+    <link rel="stylesheet" href="{% static 'mainapp/css/owl.carousel.min.css' %}">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'mainapp/images/fevicon.png' %}" type="image/gif" />
+
+    <!-- ===== NAVBAR STYLING (moved outside extra_css so child templates can't overwrite it) ===== -->
+    <style>
+.header-area {
+        background: #ed1c24; /* red navbar background */
+        padding: 8px 0;
+        align-items: center;
+        
+    }
+.site-navbar .navbar-brand h3 {
+  font-weight: 800;
+  margin: 0;
+  color: white;
+  font-size: 20px;
+}
+.nav-links {
+      gap: 60px;
+      margin-left:90px;
+    }
+.nav-links .nav-link {
+  text-decoration: none;
+  color: white !important;
+  font-weight: 600;
+  padding: 5px 10px;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.nav-links .nav-link.active {
+  border-bottom: 2px solid white;
+}
+
+.nav-links .nav-link:hover {
+  color: #0d0d0d !important;
+}
+
+/* Toggler custom look */
+.nav-toggler {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nav-toggler span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 4px 0;
+}
+footer a {
+    color: #ffffff;         /* White text */
+    text-decoration: none;  /* Remove underline */
+}
+ </style>
+    <!-- allow pages to add page-specific CSS without wiping the base navbar CSS -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="main-layout">
+
+   <!-- Navbar -->
+<header class="header-area">
+  <nav class="navbar navbar-expand-lg site-navbar">
+    <div class="container">
+      
+      <!-- Project Title -->
+      <a href="{% url 'user-dashboard' %}" class="navbar-brand d-flex align-items-center text-decoration-none">
+        <h3 class="m-0 text-white" style="font-weight: 800;">Phishing Detection</h3>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler nav-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+        <ul class="navbar-nav nav-links d-flex">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'user-dashboard' %}active{% endif %}" 
+               href="{% url 'user-dashboard' %}">User Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'detection' %}active{% endif %}" 
+               href="{% url 'detection' %}">Detection</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}" 
+               href="{% url 'profile' %}">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'feedback' %}active{% endif %}" 
+               href="{% url 'feedback' %}">Feedback</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'logout' %}active{% endif %}" 
+               href="{% url 'logout' %}">Logout</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+
+    <!-- Page Content -->
+    <main style="margin-top: 30px;">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <!-- Resources -->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="hedingh3 text_align_left">
+                            <h3>Resources</h3>
+                            <ul class="menu_footer">
+                                <li><a class="{% if request.resolver_match.url_name == 'user_dashboard' %}active{% endif %}" 
+                                       href="{% url 'user-dashboard' %}">Dashboard</a></li>
+                                <li><a class="{% if request.resolver_match.url_name == 'detection' %}active{% endif %}" 
+                                       href="{% url 'detection' %}">Detection</a></li>
+                                <li><a class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}" 
+                                       href="{% url 'profile' %}">Profile</a></li>
+                                <li><a class="{% if request.resolver_match.url_name == 'feedback' %}active{% endif %}" 
+                                       href="{% url 'feedback' %}">Feedback</a></li>
+                                <li><a class="{% if request.resolver_match.url_name == 'logout' %}active{% endif %}" 
+                                       href="{% url 'logout' %}">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- About -->
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="hedingh3 text_align_left">
+                            <h3>About</h3>
+                            <p>Our goal is to provide a secure and user-friendly way to identify malicious links before they cause harm.</p>
+                        </div>
+                    </div>
+                    <!-- Contact -->
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <div class="hedingh3 text_align_left">
+                            <h3>Contact Us</h3>
+                            <ul class="top_infomation">
+                               <li><i class="fa fa-map-marker"></i> Hyderabad, India</li>
+                               <li><i class="fa fa-phone"></i> Call: +91 9876543210</li>
+                               <li><i class="fas fa-envelope"></i> 
+                               <a href="mailto:support@phishingdetection.com">Email: support@phishingdetection.com</a>
+                           </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Impact -->
+                    <div class="footer-stats text-center ms-8">
+                        <h4>Our Impact</h4>
+                        <ul class="list-unstyled">
+                            <li>✔ 500+ phishing sites blocked</li>
+                            <li>✔ 99% detection accuracy</li>
+                            <li>✔ Real-time monitoring</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="copyright">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-8 offset-md-2 text-center">
+                            <p>© 2025 All Rights Reserved | Phishing Attack Detection Project</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="{% static 'mainapp/js/jquery.min.js' %}"></script>
+    <script src="{% static 'mainapp/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'mainapp/js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'mainapp/js/custom.js' %}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+      {% for message in messages %}
+        {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+          <script>swal({ title: "Success!", text: "{{ message }}", icon: "success", button: "OK" });</script>
+        {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+          <script>swal({ title: "Warning!", text: "{{ message }}", icon: "warning", button: "OK" });</script>
+        {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
+          <script>swal({ title: "Info!", text: "{{ message }}", icon: "info", button: "OK" });</script>
+        {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+          <script>swal({ title: "Error!", text: "{{ message }}", icon: "error", button: "OK" });</script>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+</body>
+
+</html>

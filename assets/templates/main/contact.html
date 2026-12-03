@@ -1,0 +1,182 @@
+{% extends "base_main.html" %}
+{% load static %}
+
+{% block extra_css %}
+{{ block.super }}
+<style>
+   .btn-user {
+      width: 100%;
+      padding: 12px;
+      background: #ed242e;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+   }
+   .btn-user:hover {
+      background: white;
+      transform: translateY(-1px);
+      background: #530202ff;
+   }
+   .read_more {
+      font-size: 17px;
+      background-color: #05254d;
+      color: #fff;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      display: inline-block;
+      transition: ease-in all 0.5s;
+      font-weight: bold;
+      height: 75px;
+      text-transform: uppercase;
+      line-height: 75px;
+   }
+
+   .read_more:hover {
+      background: #ed1c24;
+      color: #fff;
+      transition: ease-in all 0.5s;
+   }
+   .banner {
+      background: url('{% static "mainapp/images/bg.jpg" %}') center/cover no-repeat;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      margin-top: 0 !important;
+      padding-top: 0;
+   }
+
+   .banner::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+   }
+
+   .banner-content {
+      position: relative;
+      z-index: 1;
+   }
+
+   .banner h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      margin-top: 0 !important;
+      color: #fff;
+   }
+
+   .banner p {
+      font-size: 1.1rem;
+   }
+
+   .banner-buttons {
+      margin-top: 15px;
+   }
+
+   .banner-buttons .btn {
+      margin: 5px;
+      border-radius: 25px;
+      padding: 8px 18px;
+      font-weight: bold;
+   }
+
+   body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #fff, #fff);
+   }
+
+   .banner {
+      margin-top: 0px !important;
+      padding-top: 120px;
+   }
+
+   .contact {
+      margin-bottom: -20px;
+   }
+.contactus, 
+.textarea {
+   width: 100%;
+   border: 1px solid #ccc;
+   border-radius: 6px;
+   padding: 12px 15px;
+   margin-bottom: 15px;
+   font-size: 15px;
+   background: #f9f9f9;
+   transition: all 0.3s ease;
+}
+
+.contactus:focus,
+.textarea:focus {
+   border-color: #ed1c24;
+   outline: none;
+   background: #fff;
+   box-shadow: 0 0 5px rgba(237, 28, 36, 0.3);
+}
+
+.textarea {
+   min-height: 120px;
+   resize: vertical;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="banner">
+  <div class="banner-content ">
+    <h1>Contact Us</h1>
+    <p>We’ll get back to you as soon as possible. Stay safe online!</p>
+    <div class="banner-buttons">
+      <a href="{% url 'index' %}" class="btn btn-light">← Back</a>
+      <a href="{% url 'about' %}" class="btn btn-outline-light">About Us</a>
+    </div>
+  </div>
+</section>
+<div class="container my-2">
+   <div class="row">
+      <div class="col-md-12 text-center mt-2 mb-0">
+         <p>If you have any queries, suggestions, or need support regarding phishing attack detection, feel free to reach out to us.</p>
+      </div>
+   </div>
+
+   <div class="row">
+      <div class="col-lg-6 mt-5">
+         <h3 class="contact ">Contact Us</h3>
+         <form id="request" class="main_form" method="post">
+  {% csrf_token %}
+  <div class="row">
+    <div class="col-md-12 mt-4">
+      <input class="contactus" placeholder="Full Name" type="text" name="name"> 
+    </div>
+    <div class="col-md-12">
+      <input class="contactus" placeholder="Phone" type="text" name="phone">                          
+    </div>
+    <div class="col-md-12">
+      <input class="contactus" placeholder="Email" type="email" name="email"> 
+    </div>
+    <div class="col-md-12">
+      <textarea class="textarea" placeholder="Message" name="message"></textarea>
+    </div>
+    <div class="col-md-12 mb-2">
+      <button type="submit" class="read_more">Send Now</button>
+    </div>
+  </div>
+</form>
+      </div>
+      <div class="col-lg-6 mt-5">
+         <div class="map-responsive">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3808.2381019904747!2d78.54681497420871!3d17.352272103817658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9978d5a0a633%3A0x7f965425ffaf7960!2sCodebook!5e0!3m2!1sen!2sin!4v1757500625109!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+         </div>
+      </div>
+   </div>
+</div>
+{% endblock %}

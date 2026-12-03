@@ -1,0 +1,96 @@
+{% extends "baseadmin.html" %}
+{% load static %}
+
+{% block content %}
+
+            <!-- START PAGE CONTENT-->
+            <div class="page-content fade-in-up">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="ibox text-center" id="ibox">
+                                <h1>Sentiment Analysis Graph</h1>
+                                <div class="graph-col" style="margin-left: 130px;">  
+                                    <div style="border-radius: 15px;height: 500px; width: 685px;">
+                                        <canvas id="comparisonChart" width="100" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <!-- END PAGE CONTENT-->
+
+<!--Graph script-->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('comparisonChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Very Positive', 'Positive', 'Neutral', 'Negative', 'Very Negative'], // Labels for the models
+                datasets: [{
+                    label: 'Feedback Count',
+                    data: [{{vp}},{{p}},{{ne}},{{neg}},{{vn}}], // Accuracy values
+                    backgroundColor: [
+                        'rgba(33, 174, 22, 0.5)',
+                        'rgba(165, 223, 223, 0.5)',
+                        'rgba(255, 99, 132, 0.5)'
+                    ],
+                    borderColor: [
+                        'rgba(33, 174, 22, 1)',
+                        'rgba(165, 223, 223, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: 10,
+                        
+                        title: {
+                            display: true,
+                            text: 'Feedback Count',
+                            color: 'black',
+                            font:{
+                                size: 15
+                            }
+                        },
+                        ticks: {
+                            color: 'black'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Sentiment',
+                            color: 'black',
+                            font:{
+                                size: 15
+                            }
+                        },
+                        ticks: {
+                            color: 'black'
+                        },
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#333'
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock content %}

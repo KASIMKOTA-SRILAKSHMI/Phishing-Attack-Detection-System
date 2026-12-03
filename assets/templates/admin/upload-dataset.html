@@ -1,0 +1,40 @@
+{% extends "baseadmin.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- START PAGE CONTENT-->
+<div class="page-content fade-in-up">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 mt-5">
+      <div class="ibox text-center p-4 shadow-sm rounded" id="ibox">
+        <h1 class="mb-4">Upload Dataset</h1>
+        <div class="ibox-body pb-2">
+      
+
+           <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            <div class="mb-3">
+              <label for="dataset-upload" class="form-label upload-label d-flex flex-column align-items-center justify-content-center border border-primary rounded p-4" style="cursor:pointer;">
+                <i class="bi bi-cloud-arrow-up-fill fs-1 mb-2 text-primary"></i>
+                <span id="upload-text" class="fw-semibold">Choose dataset (.csv)</span>
+                <input type="file" name="data_file" id="dataset-upload" accept=".csv" class="form-control d-none" required>
+              </label>
+              <div id="upload-info" class="form-text text-muted mt-1">No file chosen</div>
+              <div class="invalid-feedback">
+                Please upload a dataset file.
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100 upload-btn">Upload</button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE CONTENT-->
+
+{% endblock content %}

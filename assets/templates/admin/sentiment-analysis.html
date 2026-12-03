@@ -1,0 +1,86 @@
+{% extends "baseadmin.html" %}
+{% load static %}
+
+{% block content %}
+
+            <!-- START PAGE CONTENT-->
+            <div class="page-content fade-in-up">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="ibox text-center" id="ibox">
+                                <h1>Sentiment Analysis</h1>
+                                <div class="ibox-body pb-6 table-wrapper">
+                                    <table class="table" id="pd-table">
+                                        <thead>
+                                            <tr id="table-head">
+                                                <th>S.no</th>
+                                                <th>Username</th>
+                                                <th>Rating</th>
+                                                <th>Comments</th>
+                                                <th>Status</th>
+                                                <th>Emoji</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for i in cat %}
+                                            <tr>
+                                                <td>{{i.Feed_id}}</td>
+                                                <td>{{i.Reviewer.user_name}}</td>
+                                                <td>{{i.Rating}}</td>
+                                                <td>{{i.Review}}</td>
+                                                <td>{{i.Sentiment}}</td>
+                                                <td>
+                                                    {% if i.Sentiment == 'very positive' %}
+                                                    <img src="{% static 'adminapp/img/very-positive.png' %}" class="feed-img">
+                                                    {% elif i.Sentiment == 'positive' %}
+                                                    <img src="{% static 'adminapp/img/positive.png' %}" class="feed-img">
+                                                    {% elif i.Sentiment == 'very negative' %}
+                                                    <img src="{% static 'adminapp/img/very-negative.png' %}" class="feed-img">
+                                                    {% elif i.Sentiment == 'negative' %}
+                                                    <img src="{% static 'adminapp/img/negative.png' %}" class="feed-img">
+                                                    {% else %}
+                                                    <img src="{% static 'adminapp/img/neutral.png' %}" class="feed-img">
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                    <div class="pagination-wrapper text-center mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if cat.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ cat.previous_page_number }}">Previous</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+            {% endif %}
+
+            {% for num in cat.paginator.page_range %}
+                {% if cat.number == num %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                {% else %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if cat.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ cat.next_page_number }}">Next</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Next</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+
+                                </div>
+                                </div>
+                        </div>
+                    </div>
+            </div>
+            <!-- END PAGE CONTENT-->
+
+{% endblock content %}

@@ -1,0 +1,297 @@
+{% extends "base_user.html" %}
+{% load static %}
+
+{% block title %}Phishing Detection - Codebook{% endblock %}
+{% block extra_css %}
+<style>
+  /* ✅ Your original styles (unchanged) */
+  .detect-card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  .detect-header {
+    background: linear-gradient(135deg, #ed1c24, #05254d);
+    padding: 1.5rem;
+    text-align: center;
+    color: #fff;
+  }
+  .detect-header h2 { font-weight: 700; margin-bottom: 0.3rem; color:#fff; }
+  .detect-header p { font-size: 0.95rem; opacity: 0.9; }
+  .detect-body { padding: 2rem; background: #fff; }
+  .detect-img { text-align: center; }
+  .detect-img img { max-width: 100%; height: auto; border-radius: 12px; }
+  .form-control { font-size: 1.1rem; padding: 14px; border-radius: 10px; border: 1px solid #ccc; background: #f9f9f9; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+  .form-control:focus { border-color: #ed1c24; box-shadow: 0 0 8px rgba(237,28,36,0.4); }
+  .btn-detect { font-size: 1rem; padding: 12px 30px; border-radius: 50px; background-color: #05254d; color: #fff; border: none; font-weight: bold; transition: 0.3s ease; }
+  .btn-detect:hover { background-color: #ed1c24; }
+  .result-card { padding: 20px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); margin-top: 1.5rem; background-color: #fff; transition: box-shadow 0.3s ease; }
+  .result-card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+  .verdict { font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+  .verdict .bi { font-size: 1.5rem; }
+  .badge.score-badge { font-size: 1.1rem; padding: 0.5em 0.9em; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 12px; }
+  .quick-tests .badge { background: #f5f5f5; color: #333; margin: 4px; padding: 8px 14px; border-radius: 50px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: 0.3s; }
+  .quick-tests .badge:hover { background: #ed1c24; color: #fff; }
+  .progress-container { background: #f1f1f1; border-radius: 10px; overflow: hidden; height: 18px; margin-top: 15px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.1); }
+  .progress-bar { height: 100%; width: 0; transition: width 1s ease-in-out; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card detect-card mx-auto" style="max-width: 1000px;">
+    
+    <!-- Header -->
+    <div class="detect-header">
+      <h2><i class="bi bi-shield-lock"></i> Phishing URL Detector</h2>
+      <p>Analyze any link instantly and know if it’s safe, suspicious, or phishing.</p>
+    </div>
+
+    <!-- Body -->
+    <div class="detect-body">
+      <div class="row align-items-center">
+
+        {% if not result %}
+        <!-- Show illustration only before detection -->
+        <div class="col-md-5 detect-img">
+          <img src="{% static 'mainapp/images/detects.png' %}" alt="Phishing Detection Illustration">
+        </div>
+        <div class="col-md-7">
+        {% else %}
+        <!-- After detection, make it full width -->
+        <div class="col-12">
+        {% endif %}
+
+          <!-- Form -->
+          <form method="POST" class="d-flex gap-2" onsubmit="showLoading(); clearInput();">
+            {% csrf_token %}
+            <input type="url" id="urlInput" name="url" class="form-control form-control-lg" placeholder="https://example.com/verify-login" required>
+            <button type="submit" class="btn-detect">
+              <span id="btn-text">Detect</span>
+              <span id="loading-spinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+            </button>
+          </form>
+
+          <!-- Results (only after detection) -->
+          {% if result %}
+            <!-- Tested URL -->
+            <p class="mt-3"><strong>URL Tested:</strong> 
+              <a href="{{ result.url }}" target="_blank">{{ result.url }}</a>
+            </p>
+
+            <!-- Detection Result Card -->
+            <div class="result-card mt-4">
+              <h5 class="verdict">
+                🔍 Detection Result
+                {% if result.score <= 30 %}
+                  <i class="bi bi-check-circle-fill text-success"></i>
+                  <span class="text-success">Likely Safe</span>
+                {% elif result.score < 70 %}
+                  <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+                  <span class="text-warning">Suspicious</span>
+                {% else %}
+                  <i class="bi bi-x-circle-fill text-danger"></i>
+                  <span class="text-danger">Phishing Likely</span>
+                {% endif %}
+              </h5>
+              <p><strong>Score:</strong> {{ result.score }}%</p>
+              <div class="progress-container">
+                <div class="progress-bar 
+                  {% if result.score <= 30 %}bg-success
+                  {% elif result.score < 70 %}bg-warning
+                  {% else %}bg-danger
+                  {% endif %}" 
+                  id="scoreProgress" style="width: {{ result.score }}%">
+                </div>
+              </div>
+            </div>
+
+            <!-- Reasons -->
+            {% if result.reasons %}
+            <div class="result-card">
+              <h5>⚠️ Reasons Detected</h5>
+              <ul class="list-group small">
+                {% for r in result.reasons %}
+                  <li class="list-group-item">{{ r }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+            <!-- Meta Info -->
+            {% if result.meta %}
+            <div class="result-card">
+              <h5>🌐 Meta Information</h5>
+              <p><strong>Host:</strong> {{ result.meta.host|default:"-" }}</p>
+              <p><strong>Origin:</strong> {{ result.meta.origin|default:"-" }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Model Performance -->
+            {% if metrics %}
+            <div class="result-card">
+              <h5>📊 Model Performance</h5>
+              <canvas id="metricsChart" height="180"></canvas>
+            </div>
+            {% endif %}
+               <!-- About Model -->
+<div class="result-card">
+  <h5 class="fw-bold mb-3">ℹ️ About the Model</h5>
+  <p class="mb-3">
+    This phishing detection system uses a <strong>Random Forest Classifier</strong>.
+  </p>
+
+  <div class="row">
+    <!-- Accuracy -->
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="result-card text-center">
+        <h6 class="fw-bold">Accuracy</h6>
+        <p class="mb-0 fs-5 text-success">
+          {{ metrics.Accuracy|default:"-" }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Precision -->
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="result-card text-center">
+        <h6 class="fw-bold">Precision</h6>
+        <p class="mb-0 fs-5 text-primary">
+          {{ metrics.Precision|default:"-" }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Recall -->
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="result-card text-center">
+        <h6 class="fw-bold">Recall</h6>
+        <p class="mb-0 fs-5 text-warning">
+          {{ metrics.Recall|default:"-" }}
+        </p>
+      </div>
+    </div>
+
+    <!-- F1 Score -->
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="result-card text-center">
+        <h6 class="fw-bold">F1 Score</h6>
+        <p class="mb-0 fs-5 text-danger">
+          {{ metrics.F1Score|default:"-" }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+          {% endif %}
+
+          <!-- Quick Tests -->
+          <div class="quick-tests mt-4">
+            <span class="badge">accounts-google.com/login</span>
+            <span class="badge">192.168.1.5/confirm</span>
+            <span class="badge">secure-paypal.com/verify</span>
+            <span class="badge">github.com (safe)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Chart.js stays same -->
+
+<!-- Chart.js -->
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+{% if metrics %}
+const ctx = document.getElementById("metricsChart").getContext("2d");
+
+// Gradients
+const gradient1 = ctx.createLinearGradient(0, 0, 0, 200);
+gradient1.addColorStop(0, "#4caf50");
+gradient1.addColorStop(1, "#81c784");
+
+const gradient2 = ctx.createLinearGradient(0, 0, 0, 200);
+gradient2.addColorStop(0, "#2196f3");
+gradient2.addColorStop(1, "#64b5f6");
+
+const gradient3 = ctx.createLinearGradient(0, 0, 0, 200);
+gradient3.addColorStop(0, "#ff9800");
+gradient3.addColorStop(1, "#ffb74d");
+
+const gradient4 = ctx.createLinearGradient(0, 0, 0, 200);
+gradient4.addColorStop(0, "#f44336");
+gradient4.addColorStop(1, "#e57373");
+
+new Chart(ctx, {
+  type: "bar",
+  data: {
+    labels: ["Accuracy", "Precision", "Recall", "F1 Score"],
+    datasets: [{
+      label: "Model Performance",
+      data: [
+  {{ metrics.Accuracy|default:0 }} / 100,
+  {{ metrics.Precision|default:0 }} / 100,
+  {{ metrics.Recall|default:0 }} / 100,
+  {{ metrics.F1Score|default:0 }} / 100
+],
+
+      backgroundColor: [gradient1, gradient2, gradient3, gradient4],
+      borderRadius: 12,
+      barThickness: 50
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            return context.dataset.label + ": " + (context.raw * 100).toFixed(2) + "%";
+          }
+        }
+      },
+      legend: { display: false }
+    },
+    scales: {
+  y: {
+    min: 0.5,   // 👈 Start from 50%
+    max: 1,     // 👈 End at 100%
+    ticks: {
+      stepSize: 0.05, // 👈 5% = 0.05
+      callback: function(value) {
+        return (value * 100).toFixed(0) + "%"; // show as 50%, 55%, 60%...
+      }
+    },
+    grid: { color: "rgba(0,0,0,0.05)" }
+  },
+  x: { grid: { display: false } }
+}
+
+  }
+});
+{% endif %}
+</script>
+
+<script>
+function showLoading() {
+  document.getElementById("btn-text").innerText = "Analyzing...";
+  document.getElementById("loading-spinner").classList.remove("d-none");
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const progress = document.getElementById("scoreProgress");
+  if (progress) {
+    const score = {{ result.score|default:0 }};
+    setTimeout(() => {
+      progress.style.width = score + "%";
+    }, 300);
+  }
+});
+</script>
+{% endblock %}

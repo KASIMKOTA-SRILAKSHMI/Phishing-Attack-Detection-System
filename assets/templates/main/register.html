@@ -1,0 +1,247 @@
+{% extends 'base_main.html' %}
+{% load static %}
+{% block title %}Register{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* Page Layout */
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 15px;
+  background: #f7f9fb;
+  flex-direction: column;
+}
+
+/* Gradient Header */
+.register-header {
+  background: linear-gradient(135deg, #ed1c24, #05254d);
+  color: #fff;
+  padding: 30px;
+  text-align: center;
+  border-radius: 18px 18px 0 0;
+  width: 100%;
+  max-width: 1100px;
+}
+.register-header h1 {
+  color: #fff;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+.register-header p {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Card */
+.register-card {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  max-width: 1100px;
+  width: 100%;
+  background: #fff;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Left Illustration */
+.register-card .left {
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+.register-card .left img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 12px;
+}
+
+/* Right Form Section */
+.register-card .right {
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.register-card .right h2 {
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #05254d;
+}
+.register-card .right p.subtext {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Form Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.input-group {
+  position: relative;
+}
+.input-group i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 14px;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px 14px 12px 38px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+.input-group input:focus {
+  outline: none;
+  border-color: #ed1c24;
+  box-shadow: 0 0 0 3px rgba(237,28,36,0.15);
+}
+.full {
+  grid-column: span 2;
+}
+
+/* Upload Box */
+.upload-box {
+  grid-column: span 2;
+  padding: 18px;
+  border: 2px dashed #aaa;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.upload-box input {
+  display: none;
+}
+.upload-box:hover {
+  background-color: #eaf4ff;
+  border-color: #05254d;
+  color: #05254d;
+}
+
+/* Button */
+.btn-register {
+  grid-column: span 2;
+  background: #05254d;
+  color: #fff;
+  border: none;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-register:hover {
+  background: #ed1c24;
+}
+
+/* Sign In Link */
+.signin-link {
+  grid-column: span 2;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.signin-link a {
+  color: #ed1c24;
+  font-weight: 600;
+  text-decoration: none;
+}
+.signin-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .register-card {
+    grid-template-columns: 1fr;
+  }
+  .register-card .left {
+    display: none;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="register-page">
+
+  <!-- Gradient Header -->
+  <div class="register-header">
+    <h1>Create an Account</h1>
+    <p>Join our phishing detection platform securely</p>
+  </div>
+
+  <!-- Register Card -->
+  <div class="register-card">
+    <!-- Left Illustration -->
+    <div class="left">
+      <img src="{% static 'mainapp/images/register.png' %}" alt="Register Illustration"/>
+    </div>
+
+    <!-- Right Form -->
+    <div class="right">
+      <form method="POST" enctype="multipart/form-data" class="form-grid">
+        {% csrf_token %}
+        
+        <div class="input-group">
+          <i class="fa fa-user"></i>
+          <input type="text" name="name" placeholder="Name" required>
+        </div>
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="input-group">
+          <i class="fa fa-calendar"></i>
+          <input type="number" name="age" placeholder="Age" required>
+        </div>
+        <div class="input-group">
+          <i class="fa fa-map-marker-alt"></i>
+          <input type="text" name="address" placeholder="Address" required>
+        </div>
+        <div class="input-group">
+          <i class="fa fa-phone"></i>
+          <input type="tel" name="phone" placeholder="Phone No." required>
+        </div>
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input type="password" name="password" placeholder="Create Password" required>
+        </div>
+
+        <label class="upload-box">
+          <span><i class="fa fa-upload"></i> Upload Profile Picture</span>
+          <input type="file" name="image" accept="image/*" required>
+        </label>
+
+        <button type="submit" class="btn-register">Register</button>
+        <p class="signin-link">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

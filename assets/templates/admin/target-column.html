@@ -1,0 +1,18 @@
+{% extends "baseadmin.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-content fade-in-up">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox text-center" id="target-box">
+                <h1>{{ card.title }}</h1>
+                <div class="target-col">  
+                    <img src="data:image/png;base64,{{ graphic }}" class="img-fluid">
+                </div>
+                <p>{{ card.description }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

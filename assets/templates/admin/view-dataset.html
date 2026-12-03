@@ -1,0 +1,97 @@
+{% extends "baseadmin.html" %}
+{% load static %}
+
+{% block content %}
+
+            <!-- START PAGE CONTENT-->
+            <div class="page-content fade-in-up">
+                    <div class="row">
+                        <div class="col-lg-12 mt-5">
+                            <div class="ibox text-center" id="ibox">
+                                <h1>View Dataset</h1>
+                                <div class="ibox-body pb-6 table-wrapper">
+                                    <table class="table" id="pd-table">
+                                        <thead>
+                                            <tr id="table-head">
+                                                <th>Dataset</th>
+                                                <th>File Size</th>
+                                                <th>Date & Time</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                       <tbody>
+                                        {% for i in data %}
+                                        <tr>
+                                            <td>{{ i.dataset.name }}</td>
+                                            <td>{{ i.file_size }} KB</td>
+                                            <td>{{ i.uploaded_at }}</td>
+                                            <td>
+
+                                             <a href="{% url 'admin_view_result' i.id %}">
+                                                <button class="btn btn-primary action-upload" style="background-color:#007bff; color:white; border:none;">
+                                                    View Dataset <i class="bi bi-eye-fill"></i>
+                                                </button>
+                                            </a>
+
+                                            <button type="button" 
+                                                    onclick="confirmDelete('{% url 'delete_dataset' i.id %}')"
+                                                    class="btn btn-danger action-delete" 
+                                                    style="background-color:#dc3545; color:white; border:none;">
+                                                Delete Dataset <i class="bi bi-trash3"></i>
+                                            </button>
+
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center">No datasets uploaded yet.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                    </table>
+
+                                </div>
+                                </div>
+                        </div>
+                    </div>
+            </div>
+        <div class="pagination mt-3">
+    <span class="step-links">
+        {% if data.has_previous %}
+            <a href="?page=1">First</a>
+            <a href="?page={{ data.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        <span class="current">
+            Page {{ data.number }} of {{ data.paginator.num_pages }}.
+        </span>
+
+        {% if data.has_next %}
+            <a href="?page={{ data.next_page_number }}">Next</a>
+            <a href="?page={{ data.paginator.num_pages }}">Last</a>
+        {% endif %}
+    </span>
+</div>
+<script>
+function confirmDelete(url) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: "This will permanently delete the dataset!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    });
+}
+</script>
+
+
+            <!-- END PAGE CONTENT-->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock content %}

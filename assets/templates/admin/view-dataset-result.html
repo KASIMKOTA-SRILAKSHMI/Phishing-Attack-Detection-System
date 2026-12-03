@@ -1,0 +1,44 @@
+{% extends "baseadmin.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .card-header {
+        border-bottom: 2px solid black;
+    }
+    .table-container {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    table#data_table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 5px;
+    }
+    table#data_table th,
+    table#data_table td {
+        border: 1px solid #acacacff !important;
+        padding: 10px;
+        text-align: center;
+        background-color: #E6FAF7 !important;
+        color: black;
+    }
+    table#data_table th {
+        background-color: #f82c36ff !important; /* Bootstrap primary blue */
+        color: white;
+    }
+</style>
+
+<div class="p-4">
+    <div class="card" id="ibox">
+        <h1 class="card-header text-center">View Dataset Result</h1>
+        <div class="table-responsive text-nowrap">
+            <div class="card-body">
+                <div class="table-container col-12 mx-auto">
+                    {{ t|safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

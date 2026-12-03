@@ -1,0 +1,59 @@
+<div class="container mt-5">
+  <h3>🔎 Detailed Detection Report</h3>
+
+  <div class="card p-4 shadow mt-3">
+    <h5>Result</h5>
+    <p><strong>URL:</strong> {{ result.url }}</p>
+    <p><strong>Verdict:</strong> {{ result.verdict }}</p>
+    <p><strong>Phishing Probability:</strong> {{ result.score }}%</p>
+  </div>
+
+  <div class="card p-4 shadow mt-4">
+    <h5>📊 Model Performance</h5>
+    <canvas id="metricsChart"></canvas>
+  </div>
+
+  <div class="card p-4 shadow mt-4">
+    <h5>ℹ️ Model Details</h5>
+    <ul>
+      <li><b>Model:</b> {{ model_info.name }}</li>
+      <li><b>Dataset:</b> {{ model_info.dataset }}</li>
+      <li><b>Train/Test Split:</b> {{ model_info.train_test_split }}</li>
+      <li><b>Features Used:</b> {{ model_info.features_used }}</li>
+    </ul>
+    <p>{{ model_info.description }}</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('metricsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Accuracy', 'Precision', 'Recall', 'F1 Score'],
+      datasets: [{
+        label: 'Performance (%)',
+        data: [
+          {{ metrics.Accuracy }},
+          {{ metrics.Precision }},
+          {{ metrics.Recall }},
+          {{ metrics.F1Score }}
+        ],
+        backgroundColor: ['#4caf50', '#2196f3', '#ff9800', '#f44336'],
+        borderRadius: 8,
+        barThickness: 50
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          min: 95,
+          max: 100,
+          ticks: { callback: val => val + "%" }
+        }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+</script>

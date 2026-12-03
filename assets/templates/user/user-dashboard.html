@@ -1,0 +1,167 @@
+{% extends 'base_user.html' %}
+{% load static %}
+{% block title %}User-Dashboard{% endblock title %}
+{% block content %}
+
+<style>
+.feature-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease-in-out;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.feature-card h5 {
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+
+
+
+/* .custom-card-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+  .custom-card-img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover;
+    border-radius: 10px;
+  } */
+
+  .dashboard-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background:linear-gradient(135deg, #e63946, #000000);
+  }
+  .banner-area.other-page {
+  height: 280px;
+  position: relative;
+  background: url("{% static 'mainapp/images/bg.jpg' %}") center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+  margin-top: -30px;
+}
+
+.banner-area.banner-area.other-page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /*background: rgba(212, 26, 26, 0.5); /* Red overlay */
+  z-index: 1;
+}
+
+
+.banner-area.other-page .container {
+  position: relative;
+  z-index: 2;
+}
+.sec{
+  color:#fff
+}
+</style>
+
+
+   <!-- Banner Area Starts -->
+<section class="banner-area other-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <h1 style="color:white;">User Dashboard</h1>
+                <h3 class="sec">"Stay safe online – detect and prevent phishing attacks in real-time."</h3>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Banner Area End -->    
+
+<!-- About Our Project as Four Cards -->
+<section class="section-padding3" style="background-color: #f9f9f9; margin-top: 0rem;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="bold" style="padding-top: 10px;color: #05254d;">Project Overview</h2>
+      <p class="text-muted">Key highlights of our Phishing Attack Detection System</p>
+    </div>
+    <div class="row g-4">
+
+      <!-- Card 1: Detection Engine -->
+      <div class="col-md-6 col-lg-3">
+        <div class="dashboard-card text-center p-3">
+          <img src="{% static 'mainapp/images/card1.jpg' %}" alt="Detection Icon" class="card-img-top mb-3 custom-card-img img-fluid" style="width: 100%; height: auto; max-height: 150px; object-fit: cover;">
+          <h4 style="text-decoration: underline;">Detection Engine</h4>
+          <p>
+            Scans <strong style="color: #e33146ff;">URLs</strong> and webpages to identify suspicious and phishing activities instantly.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Accuracy -->
+      <div class="col-md-6 col-lg-3">
+        <div class="dashboard-card text-center p-3">
+          <img src="{% static 'mainapp/images/card2.jpg' %}" alt="Accuracy Icon" class="card-img-top mb-3 custom-card-img img-fluid" style="width: 100%; height: auto; max-height: 150px; object-fit: cover;">
+          <h4 style="text-decoration: underline;">Accuracy</h4>
+          <p>
+            Achieves over <strong style="color: #eb1e1eff;">95%</strong> accuracy using machine learning and rule-based classification.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3: Protection -->
+      <div class="col-md-6 col-lg-3">
+        <div class="dashboard-card text-center p-3">
+          <img src="{% static 'mainapp/images/card3.jpg' %}" alt="Protection Icon" class="card-img-top mb-3 custom-card-img img-fluid" style="width: 100%; height: auto; max-height: 150px; object-fit: cover;">
+          <h4 style="text-decoration: underline;">Protection</h4>
+          <p>
+            Helps safeguard users from <strong style="color: #f83434ff;">fake websites</strong>, <strong style="color: #f52f2fff;">fraudulent links</strong>, and phishing scams.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 4: User Feedback -->
+      <div class="col-md-6 col-lg-3">
+        <div class="dashboard-card text-center p-3">
+          <img src="{% static 'mainapp/images/card4.jpg' %}" alt="Feedback Icon" class="card-img-top mb-3 custom-card-img img-fluid" style="width: 100%; height: auto; max-height: 150px; object-fit: cover;">
+          <h4 style="text-decoration: underline;">User Feedback</h4>
+          <p>
+            More than <strong style="color: #ff0000ff;">{{feedback_count}}</strong> users shared their experience, confirming trust in phishing detection.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}
