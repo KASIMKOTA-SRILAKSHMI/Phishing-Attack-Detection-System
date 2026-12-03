@@ -156,7 +156,22 @@ The repository includes:
 - `clean.csv` – Processed dataset.
 - `train.csv` – Training dataset.
 - Jupyter notebooks – Model development and data analysis.
+## 📸 Application Screenshots
 
+### 1. Home Page
+![Home Page](docs/images/home.png)
+
+### 2. User Dashboard
+![User Dashboard](docs/images/dashboard.png)
+
+### 3. Phishing Detection
+![Phishing Detection](docs/images/detection.png)
+
+### 4. Detection Result
+![Detection Result](docs/images/detection-result.png)
+
+### 5. Admin Dashboard
+![Admin Dashboard](docs/images/admin.png)
 ## Future Enhancements
 
 - Integrate additional Machine Learning algorithms.
